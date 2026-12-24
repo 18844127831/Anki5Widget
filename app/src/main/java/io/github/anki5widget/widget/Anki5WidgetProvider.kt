@@ -556,11 +556,19 @@ class Anki5WidgetProvider : AppWidgetProvider() {
                         )
 
                         if (isRevealed) {
-                            views.setViewVisibility(DIVIDER_IDS[i], View.VISIBLE)
+                            // Only show the feathered divider on the single focused accordion card;
+                            // in Reveal-All mode (5 rows showing translations simultaneously), omit
+                            // the divider and use a slightly tighter meaning size so all 5 rows never clip.
+                            views.setViewVisibility(DIVIDER_IDS[i], if (isFocused) View.VISIBLE else View.GONE)
                             views.setViewVisibility(MEANING_IDS[i], View.VISIBLE)
                             views.setTextViewText(MEANING_IDS[i], card.meaning)
                             views.setTextColor(MEANING_IDS[i], meaningTextColor)
-                            views.setTextViewTextSize(MEANING_IDS[i], TypedValue.COMPLEX_UNIT_SP, settings.fontScale.meaningSp)
+                            val meaningSize = if (session.revealAll || !settings.defaultHideMeaning) {
+                                (settings.fontScale.meaningSp - 1.5f).coerceAtLeast(12.5f)
+                            } else {
+                                settings.fontScale.meaningSp
+                            }
+                            views.setTextViewTextSize(MEANING_IDS[i], TypedValue.COMPLEX_UNIT_SP, meaningSize)
                         } else {
                             views.setViewVisibility(DIVIDER_IDS[i], View.GONE)
                             views.setViewVisibility(MEANING_IDS[i], View.GONE)

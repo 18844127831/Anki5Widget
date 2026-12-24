@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back stacked card -->
+    <path
+        android:fillColor="#4DFFFFFF"
+        android:pathData="M34,26 L74,26 C78.4,26 82,29.6 82,34 L82,66 C82,70.4 78.4,74 74,74 L34,74 C29.6,74 26,70.4 26,66 L26,34 C26,29.6 29.6,26 34,26 Z" />
+    <!-- Front flashcard -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,33 L68,33 C72.4,33 76,36.6 76,41 L76,73 C76,77.4 72.4,81 68,81 L28,81 C23.6,81 20,77.4 20,73 L20,41 C20,36.6 23.6,33 28,33 Z" />
+    <!-- Five clean word-bar accent lines + emerald check spark -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M29,44 L53,44 C54.7,44 56,45.3 56,47 C56,48.7 54.7,50 53,50 L29,50 C27.3,50 26,48.7 26,47 C26,45.3 27.3,44 29,44 Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M29,55 L47,55 C48.7,55 50,56.3 50,58 C50,59.7 48.7,61 47,61 L29,61 C27.3,61 26,59.7 26,58 C26,56.3 27.3,55 29,55 Z" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M29,66 L51,66 C52.7,66 54,67.3 54,69 C54,70.7 52.7,72 51,72 L29,72 C27.3,72 26,70.7 26,69 C26,67.3 27.3,66 29,66 Z" />
+    <!-- Emerald badge circle -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M67,61 A9,9 0 1,0 67,79 A9,9 0 1,0 67,61 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M63,70 L66,73 L71.5,67" />
+</vector>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Official AnkiDroid ContentProvider API permission -->
+    <uses-permission android:name="com.ichi2.anki.permission.READ_WRITE_DATABASE" />
+    <!-- Studio standard pronunciation audio fetch & local cache -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Android 11+ package visibility for AnkiDroid & system TTS fallback -->
+    <queries>
+        <package android:name="com.ichi2.anki" />
+        <package android:name="com.ichi2.anki.A" />
+        <package android:name="com.ichi2.anki.debug" />
+        <provider android:authorities="com.ichi2.anki.flashcards" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Anki5Widget">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".widget.Anki5WidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="io.github.anki5widget.ACTION_NEXT_BATCH" />
+                <action android:name="io.github.anki5widget.ACTION_TOGGLE_REVEAL" />
+                <action android:name="io.github.anki5widget.ACTION_TOGGLE_ALL" />
+                <action android:name="io.github.anki5widget.ACTION_SPEAK_WORD" />
+                <action android:name="io.github.anki5widget.ACTION_UNDO" />
+                <action android:name="io.github.anki5widget.ACTION_RATE_GOOD" />
+                <action android:name="io.github.anki5widget.ACTION_RATE_FUZZY" />
+                <action android:name="io.github.anki5widget.ACTION_RATE_AGAIN" />
+                <action android:name="io.github.anki5widget.ACTION_EXTRA_PRACTICE" />
+                <action android:name="io.github.anki5widget.ACTION_SYNC" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/anki5_widget_info" />
+        </receiver>
+
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anki5 词卡</string>
+    <string name="widget_name">Anki5 每日5词</string>
+    <string name="widget_description">直连 AnkiDroid FSRS/艾宾浩斯记忆曲线：桌面展示 5 个单词，点击显隐释义、回写记住/重来，每日固定 50 词循环。</string>
+</resources>
